@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Khung ảnh</title>
+  <style>
+    html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+    img { width:100%; height:100%; object-fit:contain; display:block; }
+  </style>
+</head>
+<body>
+  <img id="frame" alt="">
+  <script>
+    var PHOTOS = [
+      'photos/01.jpg',
+      'photos/02.jpg',
+      'photos/03.jpg'
+    ];
+    var INTERVAL_MS = 10000;
+    var idx = 0;
+
+    function showNext() {
+      if (!PHOTOS.length) return;
+      document.getElementById('frame').src = PHOTOS[idx % PHOTOS.length];
+      idx++;
+    }
+
+    showNext();
+    setInterval(showNext, INTERVAL_MS);
+  </script>
+</body>
+</html>
